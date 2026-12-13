@@ -14,6 +14,7 @@ struct AssetInspectorView: View {
     @State private var cloudFormat: OSSCloudFormat? = .webp
     @State private var cloudQuality: Double = 82
     @State private var namedStyleInput: String = ""
+    @State private var newPresetName: String = ""
     @State private var showDeleteConfirm = false
 
     private var activeProcess: OSSImageProcess {
@@ -215,6 +216,25 @@ struct AssetInspectorView: View {
                             .padding(6)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 6))
+
+                        HStack(spacing: 6) {
+                            TextField("预设名（如：官网封面 WebP）", text: $newPresetName)
+                                .textFieldStyle(.roundedBorder)
+                                .font(.caption)
+                            Button("存为预设") {
+                                let name = newPresetName.trimmingCharacters(in: .whitespacesAndNewlines)
+                                guard !name.isEmpty else { return }
+                                let preset = OSSStylePreset(name: name, process: activeProcess, isBuiltIn: false)
+                                model.apply(.upsertStylePreset(preset))
+                                model.selectedStylePresetID = preset.id
+                                newPresetName = ""
+                                useCustomProcess = false
+                                model.showBanner("已保存 OSS 样式预设「\(name)」", tone: .success)
+                            }
+                            .buttonStyle(.glass)
+                            .controlSize(.small)
+                            .disabled(newPresetName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        }
                     }
                 }
             }

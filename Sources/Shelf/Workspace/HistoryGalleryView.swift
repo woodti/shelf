@@ -28,7 +28,8 @@ struct HistoryGalleryView: View {
                                 },
                                 onCopy: {
                                     model.copyAssetLink(asset)
-                                }
+                                },
+                                dragPayload: model.formatLink(for: asset)
                             )
                             .contextMenu { assetContextMenu(for: asset) }
                         }

@@ -273,7 +273,8 @@ struct QuickUploadView: View {
                         },
                         onCopy: {
                             model.copyAssetLink(asset)
-                        }
+                        },
+                        dragPayload: model.formatLink(for: asset)
                     )
                 }
             }
@@ -477,5 +478,8 @@ struct AssetGridCard: View {
         )
         .contentShape(Rectangle())
         .onTapGesture(perform: onSelect)
+        .draggable(dragPayload)
     }
+
+    let dragPayload: String
 }
