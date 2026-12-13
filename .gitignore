@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+*.xcodeproj
+*.xcworkspace
+.env
+.env.*
+xcuserdata/
+*.p12
+*.p8
