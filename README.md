@@ -15,9 +15,25 @@
 ## 定位与三项约定
 
 - **一句话定位**：专为阿里云 OSS 打造的 macOS 26 原生图床管家，让 Markdown 写作与网站配图的压缩上传、云端管理、文档迁移与多格式分发一气呵成。
-- **开源 / 闭源**：闭源（GitHub 私有仓库 `woodti/shelf`）。
-- **分发方式**：Apple Developer ID 签名 + Hardened Runtime + Apple Notarization 公证并 Staple 的 DMG（支持本地安装与 GitHub Release 私有分发）。
-- **收费方式**：免费（个人专属工具）。
+- **开源 / 闭源**：开源（[MIT License](LICENSE)）。
+- **分发方式**：GitHub Release 公证 DMG + Homebrew Cask（`woodti/homebrew-tap`）。
+- **收费方式**：免费。
+
+---
+
+## 安装
+
+### 方式一：Homebrew（推荐，同时自动安装 `shelf` 命令行）
+
+```bash
+brew install --cask woodti/tap/shelf
+```
+
+### 方式二：GitHub Release 安装包
+
+前往 [Releases](https://github.com/woodti/shelf/releases/latest) 下载经 Apple Developer ID 签名与 Apple 公证的 `Shelf-<version>-arm64.dmg`，双击打开后拖入「应用程序」即可。
+
+> 系统要求：macOS 26.0+ · Apple Silicon (`arm64`)。
 
 ---
 

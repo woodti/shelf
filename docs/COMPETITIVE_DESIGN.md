@@ -4,9 +4,9 @@
 
 - **一句话定位**：专为 macOS 26 打造的阿里云 OSS 原生图床管家，打通「写 Markdown 顺滑配图」与「做网站高性能出图」的完整闭环。
 - **目标平台**：macOS 26+ · Apple Silicon (`arm64`) · 纯 Swift 6 + SwiftUI（Liquid Glass）· 零第三方依赖。
-- **开源 / 闭源**：闭源（GitHub 私有仓库 `woodti/shelf`）。
-- **分发方式**：Apple Developer ID 签名 + Hardened Runtime + Apple Notarization 公证并 Staple 的 DMG（支持 GitHub Release 私有分发与本地安装）。
-- **收费方式**：免费（个人自用专属工具）。
+- **开源 / 闭源**：开源（MIT License，GitHub 仓库 `woodti/shelf`）。
+- **分发方式**：GitHub Release 公证 DMG（Apple Developer ID 签名 + Hardened Runtime + Apple Notarization & Stapling）+ Homebrew Cask（`woodti/homebrew-tap`）。
+- **收费方式**：免费。
 
 ---
 
